@@ -1,0 +1,5 @@
+# Your TomTom key stays on your machine — never commit it.
+tomtom-key.js
+.env
+.DS_Store
+node_modules/
