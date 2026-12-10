@@ -368,11 +368,18 @@ header{
       </div>
 </div>
 
+<script src="tomtom-key.js"></script>
 <script>
 // =========================================================
 // SCRIPT FROM MAIN APP
 // =========================================================
-const TOMTOM_API_KEY = 'hWFOCkzzM2lEHiVdV7mIuZRdCZRs3QvO';
+// Your key lives in tomtom-key.js (ignored by git). Copy tomtom-key.example.js to tomtom-key.js.
+const TOMTOM_API_KEY = (typeof window.TOMTOM_API_KEY === 'string' && window.TOMTOM_API_KEY.indexOf('PASTE') !== 0)
+    ? window.TOMTOM_API_KEY
+    : '';
+if (!TOMTOM_API_KEY) {
+    console.error('TomTom key missing: copy tomtom-key.example.js to tomtom-key.js, paste your key, then reload.');
+}
 async function geocodeAndNavigate(query) {
     if (!query) return;
     toast(`Searching for "${query}"...`);
